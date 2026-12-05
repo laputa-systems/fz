@@ -13,7 +13,7 @@ libc = "0.2"
 
 [dev-dependencies]
 rustybench = "0.1"
-laputa-ptytest = "0.4"
+laputa-ptytest = "0.5"
 
 [[test]]
 name = "foreground"
