@@ -8,15 +8,15 @@ Download a prerelease from [GitHub Releases](https://github.com/laputa-systems/f
 
 | Platform | Archive |
 | --- | --- |
-| macOS arm64 | `fz-aarch64-apple-darwin.zip` |
-| Linux x86_64 | `fz-x86_64-unknown-linux-musl-static.zip` |
-| Linux arm64 | `fz-aarch64-unknown-linux-musl-static.zip` |
+| macOS arm64 | `fz-aarch64-apple-darwin.tar.xz` |
+| Linux x86_64 | `fz-x86_64-unknown-linux-musl-static.tar.xz` |
+| Linux arm64 | `fz-aarch64-unknown-linux-musl-static.tar.xz` |
 
 Extract an archive and put its executable on your `PATH`:
 
 ```sh
 mkdir -p ~/.local/bin
-unzip fz-x86_64-unknown-linux-musl-static.zip
+tar -xJf fz-x86_64-unknown-linux-musl-static.tar.xz
 install -m 755 fz-x86_64-unknown-linux-musl-static ~/.local/bin/fz
 ```
 
