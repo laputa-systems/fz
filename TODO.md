@@ -32,17 +32,17 @@ Next: 6
 ### FUZ-5 · P3 · Terminal version output omits the owned maintainer footer
 
 - **Area:** Owned-tool CLI
-- **Where:** `src/cli.rs`; `tests/cli.rs`; `26ae3873ed66`; https://github.com/joshuarli/usr/blob/d90ae42ca55055ff4a665b861168ac77ee87feb9/dotfiles/base/.agents/standards/design-cli.md#owned-tools
-- **Problem:** The provenance-verified macOS installation returned success for `fz --version` with stdout on a pseudoterminal. Its version response lacked the exact owned maintainer line. The redirected response also had no footer. Terminal version output is a support discovery path.
-- **Recommendation:** Implement both `--version` and the `version` subcommand. Show the same maintainer footer once in both terminal responses. Preserve the existing redirected and structured version formats. Keep `-v` as an alias only where it already means version, and preserve verbose or other meanings elsewhere. Test both required forms on a PTY and under capture.
+- **Where:** `src/cli.rs:53,137`; `tests/cli.rs:94`; `26ae3873ed66`; https://github.com/joshuarli/usr/blob/d90ae42ca55055ff4a665b861168ac77ee87feb9/dotfiles/base/.agents/standards/design-cli.md#owned-tools
+- **Problem:** The provenance-verified macOS installation returned success for `fz --version` with stdout on a pseudoterminal. Its version response lacked the exact owned maintainer line. The redirected response also had no footer. The `--version` flag already exists but prints no footer, no `version` subcommand exists (positional arguments are rejected), and `tests/cli.rs` currently asserts version output omits the footer. Terminal version output is a support discovery path.
+- **Recommendation:** Add the `version` subcommand. Show the same maintainer footer once in both terminal responses (`--version` and `version`). Preserve the existing redirected and structured version formats. Keep `-v` as an alias only where it already means version, and preserve verbose or other meanings elsewhere. Update the `tests/cli.rs` no-footer assertion for version output. Test both required forms on a PTY and under capture.
 - **Fix with:** none
 - **Effort:** S
 
 ### FUZ-4 · P4 · Exercise the large input offset transition
 
 - **Area:** Candidate storage testing
-- **Where:** src/lib.rs:245; tests/candidates.rs
-- **Problem:** Inputs larger than 4 GiB select wide offsets, but the input-length transition has not been exercised with an actual large input; from_records covers the wide representation without testing that transition.
+- **Where:** src/lib.rs:247; tests/candidates.rs; tests/picker.rs:4
+- **Problem:** Inputs larger than 4 GiB select wide offsets, but the input-length transition has not been exercised with an actual large input; from_records always builds the wide representation (covered only via tests/picker.rs:4) without testing that transition.
 - **Recommendation:** Add a resource-aware boundary check for the actual input-length transition while preserving coverage of candidate contents.
 - **Fix with:** none
 - **Effort:** M
