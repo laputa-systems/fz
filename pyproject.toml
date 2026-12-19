@@ -5,3 +5,10 @@ ignore_names = [
     "Acceptance", # unittest discovers this test class when acceptance.py runs.
     "SessionLifetime", # unittest discovers this test class when its module runs.
 ]
+
+[tool.uv]
+environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
+
+[[tool.uv.index]]
+url = "https://pypi.17166969.xyz/current/simple/"
+default = true
