@@ -25,9 +25,9 @@ jobs:
       matrix:
         include:
           - os: ubuntu-26.04-arm
-            toolchain: nightly-2026-09-15
+            toolchain: nightly-2026-11-09
           - os: xcode-27
-            toolchain: stable
+            toolchain: nightly-2026-11-09
     env:
       RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
       FZY_ORACLE: ${{ github.workspace }}/.work/tmp/fzy/fzy
