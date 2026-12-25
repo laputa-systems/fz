@@ -5,7 +5,7 @@ edition = "2024"
 license = "MIT"
 description = "A minimal fzy-compatible fuzzy selector"
 repository = "https://github.com/laputa-systems/fz"
-publish = ["stuff"]
+publish = ["mycrates"]
 include = ["/src", "/LICENSE", "/README.md"]
 
 [lib]
