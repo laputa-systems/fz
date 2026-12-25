@@ -1,9 +1,19 @@
 [package]
-name = "fz"
+name = "laputa-fz"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
 description = "A minimal fzy-compatible fuzzy selector"
+repository = "https://github.com/laputa-systems/fz"
+publish = ["mycrates"]
+include = ["/src", "/LICENSE", "/README.md"]
+
+[lib]
+name = "fz"
+
+[[bin]]
+name = "fz"
+path = "src/main.rs"
 
 [dependencies]
 rustix = { package = "laputa-rustix", registry = "mycrates", version = "1.1.4", features = ["termios", "event", "process", "stdio"] }
