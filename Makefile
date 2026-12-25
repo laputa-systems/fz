@@ -37,7 +37,7 @@ mutants-diff: mutants-selftest
 	python3 -B scripts/mutants_gate.py "$(BASE)"
 
 release:
-	$(call cargo,release-static) clean -p $(NAME) --profile dist --target $(TARGET)
+	$(call cargo,release-static) clean -p laputa-$(NAME) --profile dist --target $(TARGET)
 	$(call cargo,release-static) build --profile dist \
 	  -Z build-std=std \
 	  -Z build-std-features= \
