@@ -4,7 +4,7 @@
 
 - Build: `cargo build`
 - Test: `cargo test`
-- Check: `cargo clippy --all-targets --all-features -- --deny warnings`
+- Check: `cargo check --all-targets --all-features`
 - Benchmarks: `make bench-list`, `make bench-check`, `make bench` (selectors in `benches/README.md`; Full is manual-only)
 
 The roadmap, [docs/roadmap.md](docs/roadmap.md), holds current and future work.

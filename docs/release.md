@@ -1,6 +1,6 @@
 # Release
 
-The compiler pin is [`rust-toolchain.toml`](../rust-toolchain.toml): nightly with `rust-src`, `llvm-tools`, and `clippy`. `cargo build --release` uses the prebuilt standard library. `make release` rebuilds `std` with the `dist` profile.
+The compiler pin is [`rust-toolchain.toml`](../rust-toolchain.toml): nightly with `rust-src` and `llvm-tools`. `cargo build --release` uses the prebuilt standard library. `make release` rebuilds `std` with the `dist` profile.
 
 ## Local builds
 

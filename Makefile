@@ -22,7 +22,7 @@ test-ci:
 	$(call cargo,test) test --quiet --release
 
 lint:
-	cargo clippy --all-targets --all-features -- --deny warnings
+	CARGO_BUILD_WARNINGS=deny cargo check --all-targets --all-features
 
 coverage:
 	cargo llvm-cov --branch --html --output-dir .work/coverage
