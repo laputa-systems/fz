@@ -1,0 +1,18 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/fz",
+    "id": "FUZ-4"
+  },
+  "title": "Exercise the large input offset transition",
+  "priority": "P4",
+  "state": "open",
+  "problem": "Inputs larger than 4 GiB select wide offsets, but the input-length transition has not been exercised with an actual large input; from_records always builds the wide representation (covered only via tests/picker.rs:4) without testing that transition. Where: src/lib.rs:247; tests/candidates.rs; tests/picker.rs:4.",
+  "recommendation": "Add a resource-aware boundary check for the actual input-length transition while preserving coverage of candidate contents.",
+  "scope": [
+    "src/lib.rs",
+    "tests/candidates.rs",
+    "tests/picker.rs"
+  ]
+}

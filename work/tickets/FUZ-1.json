@@ -1,0 +1,18 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/fz",
+    "id": "FUZ-1"
+  },
+  "title": "Measure regressions against a same-version baseline",
+  "priority": "P3",
+  "state": "open",
+  "problem": "The process ratio compares fz with fzy rather than a previous fz build, while the Rust budget is a same-host reference without an integrated candidate check. A shared slowdown or a change within the fzy ratio can escape regression detection.",
+  "recommendation": "Add a reproducible interleaved baseline-versus-candidate process comparison with host qualification and an explicit uncertainty rule; assess the existing Rust budget on its intended host.",
+  "scope": [
+    "benches/perf.py",
+    "benches/RESULTS.md",
+    "benches/budget-macos-aarch64.json"
+  ]
+}
