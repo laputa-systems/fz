@@ -1,4 +1,6 @@
 /target
+/fz-*-linux-musl-static
+/fz-*-apple-darwin
 /.work/
 __pycache__/
 .DS_Store

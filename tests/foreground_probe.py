@@ -89,7 +89,8 @@ code, help_stdout, help_text = run(["--help"])
 assert code == 0
 assert help_text == b""
 assert b"default 1 in ish; small searches use 1" in help_stdout, help_stdout
-if sys.platform == "linux":
+# A static program ignores LD_PRELOAD.
+if sys.platform == "linux" and sys.argv[2] == "dynamic":
     root = Path(__file__).resolve().parents[1]
     scratch = root / ".work/tmp"
     scratch.mkdir(parents=True, exist_ok=True)

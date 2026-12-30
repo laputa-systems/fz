@@ -149,19 +149,31 @@ fn missing_tty_is_failure_without_selection() {
 }
 
 #[cfg(target_os = "linux")]
+struct Scratch(std::path::PathBuf);
+
+#[cfg(target_os = "linux")]
+impl Scratch {
+    fn new(name: &str) -> Self {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(".work/tmp");
+        std::fs::create_dir_all(&root).unwrap();
+        let path = root.join(format!("{name}-{}", std::process::id()));
+        std::fs::create_dir(&path).unwrap();
+        Self(path)
+    }
+}
+
+#[cfg(target_os = "linux")]
+impl Drop for Scratch {
+    fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.0); }
+}
+
+// A static program ignores LD_PRELOAD.
+#[cfg(all(target_os = "linux", not(target_feature = "crt-static")))]
 #[test]
 fn native_input_errors_and_worker_limits() {
     use std::time::{Duration, Instant};
 
-    struct Scratch(std::path::PathBuf);
-    impl Drop for Scratch {
-        fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.0); }
-    }
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(".work/tmp");
-    std::fs::create_dir_all(&root).unwrap();
-    let path = root.join(format!("read-errors-{}", std::process::id()));
-    std::fs::create_dir(&path).unwrap();
-    let scratch = Scratch(path);
+    let scratch = Scratch::new("read-errors");
     let library = scratch.0.join("read-error.so");
     let status = Command::new("cc").args(["-shared", "-fPIC"])
         .arg(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/read_error.c"))
@@ -205,6 +217,13 @@ fn native_input_errors_and_worker_limits() {
         assert_eq!(output.stdout, b"aaaa\n");
         assert_eq!(output.stderr, count);
     }
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn a_mebibyte_of_records_fits_in_128_mebibytes() {
+    let scratch = Scratch::new("memory-limit");
+    let input_file = scratch.0.join("input");
     std::fs::write(&input_file, b"x\n".repeat(524_288)).unwrap();
     let output = Command::new("python3").args(["-c",
         "import os,resource,sys; resource.setrlimit(resource.RLIMIT_AS,(128*1024*1024,128*1024*1024)); os.execv(sys.argv[1],sys.argv[1:])",
