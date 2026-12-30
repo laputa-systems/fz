@@ -81,6 +81,7 @@ fn main() {
     let status = Command::new("python3")
         .arg(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/foreground_probe.py"))
         .arg(std::env::current_exe().expect("foreground test executable"))
+        .arg(if cfg!(target_feature = "crt-static") { "static" } else { "dynamic" })
         .status()
         .expect("python3 must be available for the worker boundary test");
     assert!(status.success(), "foreground worker probe failed: {status}");
