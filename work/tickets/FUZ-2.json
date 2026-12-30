@@ -1,0 +1,18 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/fz",
+    "id": "FUZ-2"
+  },
+  "title": "Attribute process and worker performance costs",
+  "priority": "P3",
+  "state": "open",
+  "problem": "Parallel Rust allocation measurements omit worker allocations, and process CPU and RSS totals do not identify hot code, allocation sites or syscall and I/O causes. The synthetic path fixtures also cannot establish performance on a real user input distribution.",
+  "recommendation": "Capture a representative anonymized input and document separate sampling and allocation or syscall profiling recipes for the CLI and workers, with profiling overhead excluded from timed runs.",
+  "scope": [
+    "benches/bench.rs",
+    "benches/perf.py",
+    "benches/README.md"
+  ]
+}

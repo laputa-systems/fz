@@ -1,0 +1,13 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/fz",
+    "id": "FUZ-3"
+  },
+  "title": "Resolve the consumer input framing test stall",
+  "priority": "P2",
+  "state": "open",
+  "problem": "An ish full consumer test timed out waiting for a sentinel in the parallel input framing scenario; its cause and any connection to fz are unproven, and the upstream consumer issue remains open. Where: https://github.com/joshuarli/ish/issues/29; ish src/input.rs:1107.",
+  "recommendation": "Resolve the tracked ish failure and rerun the full consumer suite before relying on a fresh full-suite qualification."
+}
