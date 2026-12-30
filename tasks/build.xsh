@@ -34,7 +34,7 @@ proc macos_release(target: Str) -> Result[Unit, Error] {
       run_program("cargo", ["cargo", "clean", "-p", "laputa-fz", "--profile", "dist", "--target", target])?
       run_program("cargo", ["cargo"] + RELEASE + ["--target", target])?
     }
-    run_program("cargo", ["cargo"] + TEST)?
+    run_program("cargo", ["cargo"] + TEST + ["--release"])?
   }
   fp"target/{target}/dist/fz".copy(to: fp"fz-{target}", overwrite: true)?
 }
@@ -43,6 +43,12 @@ cli main(target: Str) {
   let scratch = fs.cwd()? / ".work/tmp"
   scratch.mkdir(parents: true)?
   env ({TMPDIR: scratch.display()}) {
-    if target.ends_with("-linux-musl") { linux_release(target)? } else { macos_release(target)? }
+    if target.ends_with("-linux-musl") {
+      linux_release(target)?
+    } else if target == "aarch64-apple-darwin" {
+      macos_release(target)?
+    } else {
+      fail f"unsupported release target: {target}"
+    }
   }
 }
