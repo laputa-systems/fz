@@ -1,13 +1,1 @@
-{
-  "kind": "ticket",
-  "version": 2,
-  "ref": {
-    "repo": "laputa-systems/fz",
-    "id": "FUZ-3"
-  },
-  "title": "Resolve the consumer input framing test stall",
-  "priority": "P2",
-  "state": "open",
-  "problem": "An ish full consumer test timed out waiting for a sentinel in the parallel input framing scenario; its cause and any connection to fz are unproven, and the upstream consumer issue remains open. Where: https://github.com/joshuarli/ish/issues/29; ish src/input.rs:1107.",
-  "recommendation": "Resolve the tracked ish failure and rerun the full consumer suite before relying on a fresh full-suite qualification."
-}
+{"done_when":["Reproduce joshuarli/ish#29 with the same parallel framing case against the candidate and a pinned baseline. Capture missing sentinel evidence before attributing a cause. Require the complete ish suite to pass without a timeout or skipped case before claiming consumer qualification."],"kind":"ticket","priority":"P2","problem":"An ish full consumer test timed out waiting for a sentinel in the parallel input framing scenario; its cause and any connection to fz are unproven, and the upstream consumer issue remains open. Where: https://github.com/joshuarli/ish/issues/29; ish src/input.rs:1107.","recommendation":"Resolve the tracked ish failure and rerun the full consumer suite before relying on a fresh full-suite qualification.","ref":{"id":"FUZ-3","repo":"laputa-systems/fz"},"scope":["src/terminal.rs","tests"],"state":"open","title":"Resolve the consumer input framing test stall","version":2}
